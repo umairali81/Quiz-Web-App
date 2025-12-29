@@ -1,0 +1,146 @@
+.question-container {
+  width: 100%;
+}
+
+.timer-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.timer-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.timer-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 10px;
+  transition: width 1s linear;
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.3);
+}
+
+.timer-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  min-width: 45px;
+  text-align: right;
+}
+
+.question-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 1.1rem;
+  text-align: left;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.option:hover:not(.disabled) {
+  background: #f1f5f9;
+  border-color: var(--primary-light);
+  transform: translateX(5px);
+  box-shadow: var(--shadow);
+}
+
+.option.selected {
+  background: #eef2ff;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.option.correct {
+  background: #d1fae5;
+  border-color: var(--success-color);
+  color: #065f46;
+}
+
+.option.wrong {
+  background: #fee2e2;
+  border-color: var(--error-color);
+  color: #991b1b;
+}
+
+.option.disabled {
+  cursor: not-allowed;
+}
+
+.option-label {
+  font-weight: 700;
+  color: var(--primary-color);
+  min-width: 30px;
+}
+
+.option-text {
+  flex: 1;
+}
+
+.checkmark {
+  color: var(--success-color);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.crossmark {
+  color: var(--error-color);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .question-text {
+    font-size: 1.3rem;
+  }
+  
+  .option {
+    padding: 1rem 1.2rem;
+    font-size: 1rem;
+  }
+  
+  .timer-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .question-text {
+    font-size: 1.1rem;
+  }
+  
+  .option {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+  }
+  
+  .timer-container {
+    margin-bottom: 1.5rem;
+  }
+}
+
